@@ -1,9 +1,9 @@
-FROM python:3.14-alpine3.22
+FROM python:3.15-alpine
 LABEL maintainer="Salvoxia <salvoxia@blindfish.info>"
 ARG TARGETPLATFORM
 
 # Latest releases available at https://github.com/aptible/supercronic/releases
-ENV SUPERCRONIC_URL_BASE=https://github.com/aptible/supercronic/releases/download/v0.2.43/ \
+ENV SUPERCRONIC_URL_BASE=https://github.com/aptible/supercronic/releases/download/v0.2.52/ \
     SUPERCRONIC_BASE=supercronic \
     CRONTAB_DIR=/script/cron \
     IS_DOCKER=1
@@ -14,9 +14,9 @@ COPY immich_auto_album.py organizer.py incremental.py requirements.txt docker/im
 RUN <<EOT
 set -e
 case "${TARGETPLATFORM}" in
-     "linux/amd64")  SUPERCRONIC=$SUPERCRONIC_BASE-linux-amd64 SUPERCRONIC_SHA1SUM=f97b92132b61a8f827c3faf67106dc0e4467ccf2 ;;
-     "linux/arm64")  SUPERCRONIC=$SUPERCRONIC_BASE-linux-arm64 SUPERCRONIC_SHA1SUM=5c6266786c2813d6f8a99965d84452faae42b483 ;;
-     "linux/arm/v7")  SUPERCRONIC=$SUPERCRONIC_BASE-linux-arm SUPERCRONIC_SHA1SUM=9d222afc7875bff33bb3623dd88b390f51d9d81e ;;
+     "linux/amd64")  SUPERCRONIC=$SUPERCRONIC_BASE-linux-amd64 SUPERCRONIC_SHA1SUM=ceb24d8f00dd413eae87e7ff0b3b10d065acbf98 ;;
+     "linux/arm64")  SUPERCRONIC=$SUPERCRONIC_BASE-linux-arm64 SUPERCRONIC_SHA1SUM=142ec4bf0bbea1aef833ff03a2e720734d3e6d3f ;;
+     "linux/arm/v7")  SUPERCRONIC=$SUPERCRONIC_BASE-linux-arm SUPERCRONIC_SHA1SUM=00ec0cc62c338c1252ef734cdd1515998f39e0a9 ;;
      *) exit 1 ;;
 esac
 [ "$TARGETPLATFORM" = "linux/arm/v7" ] && apk add gcc musl-dev

@@ -14,7 +14,7 @@ This is useful for automatically creating and populating albums for external lib
 Using the provided docker image, the script can simply be added to the Immich compose stack and run along the rest of Immich's containers.
 
 ## Compatibility:
- Requires Immich server **v3.0.0+**.  
+ Requires Immich server **v4.0.0+**. For Immich v3 use commit `ce07eef`.  
  The script uses the [immichpy](https://github.com/timonrieger/immichpy) client for all API calls; supported server versions are listed in [immichpy COMPATIBILITY.csv](https://github.com/timonrieger/immichpy/blob/main/COMPATIBILITY.csv).  
 
  **Plain Python script:** Update [`requirements.txt`](requirements.txt) so the `immichpy` package version matches your Immich server version (see [COMPATIBILITY.csv](https://github.com/timonrieger/immichpy/blob/main/COMPATIBILITY.csv) for the mapping).  

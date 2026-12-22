@@ -1,6 +1,8 @@
 services:
   immich-organizer:
-    build: .
+    build:
+      context: .
+      pull: true
     image: immich-organizer:local
     restart: unless-stopped
     labels:
